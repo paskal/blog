@@ -1,1 +1,2 @@
-/Users/dmitry/code/blog/README.md
+@AGENTS.md
+@README.md
