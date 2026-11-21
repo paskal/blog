@@ -14,7 +14,11 @@
     {{- if not $data.comments -}}
       {{- errorf "remark42 static comments for %s: the API returned no comments" $thread -}}
     {{- end -}}
-    <section class="remark42-static">
+    {{- /* #content shrinks to fit its widest child on desktop, so the block takes
+           no width of its own and fills whatever the article sets, as the
+           widget's width:100% iframe does. #remark42 sits outside the article's
+           padding, hence the gutter of its own. */}}
+    <section class="remark42-static" style="box-sizing:border-box;width:0;min-width:100%;padding:0 5%">
       <h2>{{ if eq $.Site.Language.Lang "ru" }}Комментарии{{ else }}Comments{{ end }}</h2>
       {{ partial "remark42_static_thread.html" (dict "nodes" $data.comments "format" $.Site.Params.dateFormatToUse "depth" 0) }}
     </section>
