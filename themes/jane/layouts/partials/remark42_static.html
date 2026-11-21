@@ -1,0 +1,24 @@
+{{- /* Comments of this page fetched from the Remark42 API at build time and printed
+       as plain text, for search engines that do not index the widget's iframe.
+       Enabled per page with `remark42Static: true` in front matter. The cache key
+       changes daily, so a server build refetches the thread at most once a day.
+       A fetch error or an empty thread fails the build instead of publishing the
+       page without its comments. */ -}}
+{{- $thread := partial "remark42_url.html" . -}}
+{{- $api := printf "%s/api/v1/find?%s" .Site.Params.remark42Url (querify "site" (.Site.Params.remark42SiteId | default "remark") "url" $thread "format" "tree") -}}
+{{- with try (resources.GetRemote $api (dict "key" (printf "%s|%s" $api (now.UTC.Format "2006-01-02")))) -}}
+  {{- with .Err -}}
+    {{- errorf "remark42 static comments for %s: %s" $thread . -}}
+  {{- else with .Value -}}
+    {{- $data := . | transform.Unmarshal -}}
+    {{- if not $data.comments -}}
+      {{- errorf "remark42 static comments for %s: the API returned no comments" $thread -}}
+    {{- end -}}
+    <section class="remark42-static">
+      <h2>{{ if eq $.Site.Language.Lang "ru" }}Комментарии{{ else }}Comments{{ end }}</h2>
+      {{ partial "remark42_static_thread.html" (dict "nodes" $data.comments "format" $.Site.Params.dateFormatToUse "depth" 0) }}
+    </section>
+  {{- else -}}
+    {{- errorf "remark42 static comments for %s: empty response" $thread -}}
+  {{- end -}}
+{{- end -}}

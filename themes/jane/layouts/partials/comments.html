@@ -2,7 +2,12 @@
 
   <!-- Remark42 -->
   {{- if .Site.Params.remark42Url -}}
-  <div id="remark42"></div>
+  {{- /* Children of #remark42 are a placeholder: embed.mjs removes them once the
+         iframe reports it is ready, so readers with JavaScript see the widget only,
+         while the build-time copy stays in the HTML for crawlers that do not run it. */}}
+  <div id="remark42">
+    {{- if .Params.remark42Static }}{{ partial "remark42_static.html" . }}{{ end -}}
+  </div>
   {{- end }}
 
 {{- end }}

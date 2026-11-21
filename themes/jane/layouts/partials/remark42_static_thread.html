@@ -1,0 +1,21 @@
+{{- /* One level of a Remark42 comment tree (format=tree). Comment HTML from the API
+       is reduced to text and escaped on output, so no markup or links from comments
+       reach the page; paragraph and line breaks are kept. Deleted comments print
+       nothing of their own but keep their replies. */ -}}
+<ul style="list-style:none;margin:0;padding-left:{{ if .depth }}1.25em;border-left:2px solid #ddd{{ else }}0{{ end }}">
+  {{- range .nodes }}
+  <li>
+    {{- with .comment }}{{ if not .delete }}
+    {{- /* plainify turns newlines into spaces, so breaks travel as U+E000 */}}
+    {{- $text := replaceRE `(?i)<br\s*/?>|</p>` "\uE000" .text | plainify | htmlUnescape }}
+    <p style="margin:1em 0 .25em"><b>{{ .user.name }}</b> · <time datetime="{{ .time }}">{{ time.Format $.format .time }}</time></p>
+    {{- range split $text "\uE000" }}{{ with trim . " " }}
+    <p style="margin:0 0 .5em">{{ . }}</p>
+    {{- end }}{{ end }}
+    {{- end }}{{ end }}
+    {{- with .replies }}
+    {{ partial "remark42_static_thread.html" (dict "nodes" . "format" $.format "depth" (add $.depth 1)) }}
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
