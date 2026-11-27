@@ -10,6 +10,7 @@
     host: '{{ .Site.Params.remark42Url }}',
     site_id: '{{ .Site.Params.remark42SiteId | default "remark" }}',
     theme: document.documentElement.getAttribute('data-theme') || 'light',
+    locale: '{{ .Site.Language.Lang }}',
     {{- if not .IsHome }}
     url: "{{ partial "remark42_url.html" .Page }}",
     {{- end }}
