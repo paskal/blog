@@ -1,0 +1,15 @@
+<header id="header" class="top">
+  <a class="wordmark" href="{{ "/" | relLangURL }}">{{ partial "wordmark.html" . }}</a>
+  <nav aria-label="{{ i18n "menu" }}">
+    {{ $archive := "post/" | relLangURL }}
+    {{ $primary := slice $archive ("tags/" | relLangURL) ("about/" | relLangURL) }}
+    {{ range .Site.Menus.main }}
+      {{ if in $primary .URL }}
+        <a{{ if ne .URL $archive }} class="optional"{{ end }} href="{{ .URL | absURL }}">{{ .Name }}</a>
+      {{ end }}
+    {{ end }}
+    {{ range or .Translations .Site.Home.Translations }}
+      {{ partial "post/language-link.html" . }}
+    {{ end }}
+  </nav>
+</header>

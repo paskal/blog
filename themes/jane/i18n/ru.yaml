@@ -86,3 +86,22 @@
 
 - id: pauseAnimation
   translation: Приостановить анимацию
+
+- id: updated
+  translation: Обновлено
+
+- id: backToTop
+  translation: Наверх
+
+- id: articleComments
+  translation: Комментарии
+
+- id: articleWordCount
+  translation:
+    one: "{{.Count}} слово"
+    few: "{{.Count}} слова"
+    many: "{{.Count}} слов"
+    other: "{{.Count}} слова"
+
+- id: footerMenu
+  translation: Меню внизу страницы

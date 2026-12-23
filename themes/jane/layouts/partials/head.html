@@ -36,7 +36,8 @@
 */}}
 <meta name="applicable-device" content="pc,mobile">
 
-{{ if .IsHome }}
+{{ $isArticle := and .IsPage (eq .Type "post") }}
+{{ if or .IsHome $isArticle }}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101923" />
 {{ else }}
@@ -93,10 +94,14 @@
 <!-- Custom Favicon -->
 {{ partial "custom_favicon.html" . }}
 
+{{ if $isArticle }}
+{{ $articleStyle := resources.Get "css/article.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $articleStyle.RelPermalink }}" integrity="{{ $articleStyle.Data.Integrity }}">
+{{ else }}
 <!-- Jane theme main style -->
 {{ $style := resources.Get "sass/jane.scss" | toCSS | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" media="screen" crossorigin="anonymous">
-<!-- End -->
+{{ end }}
 
 <!-- custom css -->
 {{ range .Site.Params.customCSS }}
@@ -116,7 +121,6 @@
   {{- $ogDesc = .Site.Params.description | plainify | truncate 160 -}}
 {{- end -}}
 {{- $ogTitle := or .Title .Site.Title -}}
-{{- $isArticle := and .IsPage (eq .Type "post") -}}
 {{- $ogType := cond $isArticle "article" "website" -}}
 <meta property="og:url" content="{{ $canonical }}" />
 <meta property="og:site_name" content="{{ .Site.Title }}" />

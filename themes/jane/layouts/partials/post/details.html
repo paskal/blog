@@ -1,0 +1,19 @@
+<div class="details">
+  {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+    <span>{{ i18n "updated" }}
+      <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" itemprop="dateModified">{{ .Lastmod | time.Format (.Site.Params.dateFormatToUse | default "2006-01-02") }}</time>
+    </span>
+  {{ else }}
+    <meta itemprop="dateModified" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" />
+  {{ end }}
+  {{ if .Site.Params.moreMeta }}
+    <span>{{ i18n "articleWordCount" .WordCount }}</span>
+  {{ end }}
+  {{ if and .Site.Params.remark42Url (ne .Params.comment false) }}
+    <a href="#remark42">{{ i18n "articleComments" }}
+      {{- if .Site.Params.commentCount.remark42.enable -}}
+        <span class="remark42__counter" data-url="{{ partial "remark42_url.html" . }}"></span>
+      {{- end -}}
+    </a>
+  {{ end }}
+</div>

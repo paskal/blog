@@ -1,5 +1,6 @@
 {{ if or .Params.contentCopyright (and .Site.Params.contentCopyright (ne .Params.contentCopyright false)) }}
 <div class="post-copyright">
+  {{ if ne .Type "post" }}
   <p class="copyright-item">
     <span class="item-title">{{ i18n "author" }}</span>
     <span class="item-content">
@@ -30,6 +31,7 @@
       {{ end }}
     </span>
   </p>
+  {{ end }}
   {{ if $.Site.Params.linkToMarkDown -}}
     {{ with $.OutputFormats.Get "markdown" -}}
     <p class="copyright-item">

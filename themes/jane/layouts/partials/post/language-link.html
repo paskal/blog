@@ -1,0 +1,7 @@
+<a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">
+  {{- if .IsHome -}}
+    {{ if eq .Lang "ru" }}Главная на русском{{ else }}English homepage{{ end }}
+  {{- else -}}
+    {{ if eq .Lang "ru" }}на русском{{ else }}in English{{ end }}
+  {{- end -}}
+</a>

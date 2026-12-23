@@ -1,0 +1,16 @@
+<div class="byline">
+  <span class="writer" itemprop="author" itemscope itemtype="https://schema.org/Person">
+    <a itemprop="url" href="{{ "about/" | relLangURL }}">
+      <span itemprop="name">{{ if eq .Lang "ru" }}Дмитрий Верхотуров{{ else }}{{ .Site.Params.author.name }}{{ end }}</span>
+    </a>
+    {{ range .Site.Params.social }}
+      {{ if not (hasPrefix . "mailto:") }}<link itemprop="sameAs" href="{{ . }}" />{{ end }}
+    {{ end }}
+  </span>
+  <span class="timing">
+    {{ if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" itemprop="datePublished">{{ .Date | time.Format (.Site.Params.dateFormatToUse | default "2006-01-02") }}</time>
+    {{ end }}
+    {{ if .Site.Params.moreMeta }}<span class="duration">{{ i18n "readingTime" .ReadingTime }}</span>{{ end }}
+  </span>
+</div>

@@ -1,10 +1,11 @@
+{{- $article := and .IsPage (eq .Type "post") -}}
 <!DOCTYPE html>
 <html
   lang="{{ $.Site.Language.Lang | default `en` }}"
   itemscope
-  itemtype="{{ if and .IsPage (eq .Type "post") }}https://schema.org/BlogPosting{{ else if .IsHome }}https://schema.org/Blog{{ else }}https://schema.org/WebPage{{ end }}"
-  data-theme="light"
-{{ if and .IsPage (eq .Type "post") }}
+  itemtype="{{ if $article }}https://schema.org/BlogPosting{{ else if .IsHome }}https://schema.org/Blog{{ else }}https://schema.org/WebPage{{ end }}"
+  data-theme="{{ if $article }}auto{{ else }}light{{ end }}"
+{{ if $article }}
   prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#"
 {{ else }}
   prefix="og: https://ogp.me/ns# website: https://ogp.me/ns/website#"
@@ -29,7 +30,7 @@
   {{ end }}
 </head>
 <body>
-  {{ if .IsHome }}
+  {{ if or .IsHome $article }}
     <div id="back-to-top"></div>
   {{ else }}
     {{/* Drives the mobile menu; the icon in the navbar is a label for it. */}}
@@ -40,9 +41,13 @@
     <label for="mobile-nav-toggle" class="mobile-menu-overlay" aria-hidden="true"></label>
   {{ end }}
 
-<header id="header" class="header">
-  {{ partial "header.html" . }}
-</header>
+{{ if $article }}
+  {{ partial "post/navigation.html" . }}
+{{ else }}
+  <header id="header" class="header">
+    {{ partial "header.html" . }}
+  </header>
+{{ end }}
 
 <div id="mobile-panel">
   <main id="main" class="main bg-llight wallpaper">
@@ -50,11 +55,22 @@
   </main>
 
   <footer id="footer" class="footer">
+    {{ if $article }}
+      <nav class="secondary" aria-label="{{ i18n "footerMenu" }}">
+        {{ range .Site.Menus.main }}
+          {{ with where $.Site.Home.Translations "RelPermalink" .URL }}
+            {{ partial "post/language-link.html" (index . 0) }}
+          {{ else }}
+            <a href="{{ .URL | absURL | safeURL }}">{{ .Name }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    {{ end }}
     {{ partial "footer.html" . }}
   </footer>
 
   <div class="button__back-to-top">
-    <a href="#back-to-top">
+    <a href="#back-to-top"{{ if $article }} aria-label="{{ i18n "backToTop" }}"{{ end }}>
       <i class="iconfont">
         {{/* icon up */}}
         {{ partial "svg/up.svg" }}
@@ -63,5 +79,10 @@
   </div>
 </div>
   {{ partial "scripts.html" . }}
+  {{ if $article }}
+    {{/* Let browsers paint the article before the embedded fonts arrive. */}}
+    {{ $fonts := resources.Get "css/article-fonts.css" | resources.ExecuteAsTemplate "css/source-serif.css" . | fingerprint }}
+    <link rel="stylesheet" href="{{ $fonts.RelPermalink }}" integrity="{{ $fonts.Data.Integrity }}">
+  {{ end }}
 </body>
 </html>

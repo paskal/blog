@@ -86,3 +86,20 @@
 
 - id: pauseAnimation
   translation: Pause animation
+
+- id: updated
+  translation: Updated
+
+- id: backToTop
+  translation: Back to top
+
+- id: articleComments
+  translation: Comments
+
+- id: articleWordCount
+  translation:
+    one: "{{.Count}} word"
+    other: "{{.Count}} words"
+
+- id: footerMenu
+  translation: Footer menu
