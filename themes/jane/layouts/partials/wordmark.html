@@ -1,0 +1,28 @@
+{{- /* Keep the site title as the accessible link text. Other titles fall back to type. */ -}}
+{{- $title := .Site.Title -}}
+{{- if or (eq $title "in the net") (eq $title "в сети") -}}
+  <span class="title-text">{{ $title }}</span>
+  {{ if eq $title "in the net" }}
+    <svg aria-hidden="true" viewBox="0 0 64 10" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd">
+      <path class="dot" d="M0 0h2v2H0z"/>
+      <path transform="translate(0 0)" d="M0 3h2v7H0z"/>
+      <path transform="translate(3 0)" d="M0 3h2v1h1v-1h3v1h1v6H5V5H2v5H0z"/>
+      <path transform="translate(15 0)" d="M1 1h2v2h3v2H3v3h3v2H2V9H1V5H0V3h1z"/>
+      <path transform="translate(22 0)" d="M0 0h2v4h1V3h3v1h1v6H5V5H2v5H0z"/>
+      <path transform="translate(30 0)" d="M0 4h1V3h5v1h1v3H2v1.5h5V10H1V9H0zM2 4.5v1h3v-1z"/>
+      <path transform="translate(42 0)" d="M0 3h2v1h1v-1h3v1h1v6H5V5H2v5H0z"/>
+      <path transform="translate(50 0)" d="M0 4h1V3h5v1h1v3H2v1.5h5V10H1V9H0zM2 4.5v1h3v-1z"/>
+      <path transform="translate(58 0)" d="M1 1h2v2h3v2H3v3h3v2H2V9H1V5H0V3h1z"/>
+    </svg>
+  {{ else }}
+    <svg aria-hidden="true" viewBox="0 0 44 10" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd">
+      <path transform="translate(0 0)" d="M0 3h6v1h1v2H6v1h1v2H6v1H0zM2 4.5v1.25h3V4.5zM2 7.25V8.5h3V7.25z"/>
+      <path transform="translate(12 0)" d="M0 4h1V3h5v1h1v2H5V5H2v3h3V7h2v2H6v1H1V9H0z"/>
+      <path transform="translate(20 0)" d="M0 4h1V3h5v1h1v3H2v1.5h5V10H1V9H0zM2 4.5v1h3v-1z"/>
+      <path transform="translate(28 0)" d="M0 3h8v2H5v5H3V5H0z"/>
+      <path transform="translate(37 0)" d="M0 3h2v4h1V6h1V5h1V3h2v7H5V6.8H4V8H3V9H2v1H0z"/>
+    </svg>
+  {{ end }}
+{{- else -}}
+  {{ $title }}
+{{- end -}}

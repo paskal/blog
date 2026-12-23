@@ -83,3 +83,6 @@
 
 - id: comments
   translation: Comments
+
+- id: pauseAnimation
+  translation: Pause animation

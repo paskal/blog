@@ -1,0 +1,89 @@
+<div class="masthead">
+  <div class="signature">
+    <a class="wordmark" href="{{ "/" | relLangURL }}">{{ partial "wordmark.html" . }}</a>
+    <a class="writer" href="{{ "about/" | relLangURL }}">{{ if eq .Site.Language.Lang "ru" }}Дмитрий Верхотуров{{ else }}{{ .Site.Params.author.name }}{{ end }}</a>
+  </div>
+  <input class="pause" type="checkbox" aria-label="{{ i18n "pauseAnimation" }}">
+  <div class="sky" aria-hidden="true">
+    <pre class="cloud">      __
+  .-''  `-. __
+_(           `-.)_</pre>
+    <pre class="birds">  ,_v_.
+            _v_</pre>
+    <svg class="jumper" viewBox="0 0 180 166" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="ram-air-cell">
+          <path d="M-8.5 -7 Q0 -11 8.5 -7 L7.5 8 H-7.5Z" fill-opacity=".26"/>
+          <text y="0">%#</text>
+          <text y="7">##</text>
+        </g>
+      </defs>
+      <g class="slipstream">
+        <path d="M24 113h50"/>
+        <path d="M5 131h73"/>
+        <path d="M36 150h48"/>
+      </g>
+      <g class="flight">
+        <g class="rig">
+          <path class="lines" d="M18 72 83 97 32 53 M49 40 83 97 65 32 M76 29 116 91 90 23 M103 25 116 91 115 26 M126 30 116 91"/>
+          <g class="wing">
+            <path d="M8 70C17 29 94-8 131 26L126 34Q85 12 23 76Z" fill-opacity=".3"/>
+            <use href="#ram-air-cell" transform="translate(15 66) rotate(-65) scale(.8 .7)"/>
+            <use href="#ram-air-cell" transform="translate(23 54) rotate(-49) scale(.92 .94)"/>
+            <use href="#ram-air-cell" transform="translate(35 43) rotate(-38)"/>
+            <use href="#ram-air-cell" transform="translate(49 33) rotate(-31) scale(1.04 1.12)"/>
+            <use href="#ram-air-cell" transform="translate(65 25) rotate(-22) scale(1.05 1.18)"/>
+            <use href="#ram-air-cell" transform="translate(82 20) rotate(-11) scale(1.02 1.1)"/>
+            <use href="#ram-air-cell" transform="translate(98 18) rotate(-1) scale(.93 1)"/>
+            <use href="#ram-air-cell" transform="translate(112 20) rotate(15) scale(.85 .92)"/>
+            <use href="#ram-air-cell" transform="translate(124 25) rotate(31) scale(.74 .74)"/>
+          </g>
+          <path class="risers" d="M83 97 96 117 M116 91 108 116"/>
+        </g>
+        <g class="pilot">
+          <text x="87" y="112">|</text>
+          <text x="114" y="108">|</text>
+          <text x="101" y="113" font-size="16">@</text>
+          <text transform="translate(93 119) rotate(-24)">\</text>
+          <text transform="translate(110 117) rotate(13)">/</text>
+          <text x="102" y="124" font-size="14">##</text>
+          <text x="104" y="133" font-size="13">#%</text>
+          <text x="101" y="143">|</text>
+          <text x="110" y="143">\</text>
+          <g class="trailing-leg">
+            <text x="101" y="152">|</text>
+            <text x="103" y="161">L</text>
+          </g>
+          <g class="leading-leg">
+            <text x="113" y="152">|</text>
+            <text x="115" y="161">L</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <pre class="mill"></pre>
+    <pre class="houses">            __
+           |  |
+   .^.    _|[]|_
+  /   \  |      |
+ |  o  |_|  []  |_
+ |-----|---------|
+ |[] []| []  []  |
+ |     |         |
+ |[] []| []  []  |
+ |  _  |   __    |
+_|_|#|_|__|##|___|_</pre>
+    <pre class="bank">    , ,        ,
+_,_.\|/_.__,._\|/___________</pre>
+    <pre class="bridge">  o---o---o---o
+__|___|___|___|__
+=====+=====+=====
+|##.-'     '-.##|
+|#/ ~-  ~    -\#|</pre>
+    <pre class="water">                  __.-'::~~ --- ~~::`-.__
+              _.-' :    ~~  ~~~   --  : `-._
+          _.-'    '  ~~~    --       ~ `    `-._
+      _.-'  ~        --          ~~~~      --   `-._
+  _.-'   ~      ~~~~       --         ~~~      ~   `-._</pre>
+  </div>
+</div>

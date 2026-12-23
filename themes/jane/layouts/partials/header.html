@@ -1,6 +1,10 @@
+{{ if .IsHome }}
+  {{ partial "masthead.html" . }}
+{{ else }}
 <div class="logo-wrapper">
   <a href="{{ "/" | relLangURL }}" class="logo">{{ .Site.Title }}</a>
 </div>
+{{ end }}
 
 <nav class="site-navbar">
   <ul id="menu" class="menu">

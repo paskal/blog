@@ -23,14 +23,22 @@
     {{- end -}}
   </title>
   {{ partial "head.html" . }}
+  {{ if .IsHome }}
+    {{ $home := slice (resources.Get "css/windmill.css") (resources.Get "css/home.css") | resources.Concat "css/home.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $home.RelPermalink }}" integrity="{{ $home.Data.Integrity }}">
+  {{ end }}
 </head>
 <body>
-  {{/* Drives the mobile menu; the icon in the navbar is a label for it. */}}
-  <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="{{ i18n "menu" }}">
-  <div id="back-to-top"></div>
+  {{ if .IsHome }}
+    <div id="back-to-top"></div>
+  {{ else }}
+    {{/* Drives the mobile menu; the icon in the navbar is a label for it. */}}
+    <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="{{ i18n "menu" }}">
+    <div id="back-to-top"></div>
 
-  {{ partial "slideout.html" . }}
-  <label for="mobile-nav-toggle" class="mobile-menu-overlay" aria-hidden="true"></label>
+    {{ partial "slideout.html" . }}
+    <label for="mobile-nav-toggle" class="mobile-menu-overlay" aria-hidden="true"></label>
+  {{ end }}
 
 <header id="header" class="header">
   {{ partial "header.html" . }}

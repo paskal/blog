@@ -83,3 +83,6 @@
 
 - id: comments
   translation: комментариев
+
+- id: pauseAnimation
+  translation: Приостановить анимацию
