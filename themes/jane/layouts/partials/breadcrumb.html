@@ -1,0 +1,14 @@
+<!-- Breadcrumb navigation -->
+<nav aria-label="breadcrumb"{{ if or (eq .Type "post") (partial "is-about.html" .) }} hidden{{ end }} itemscope itemtype="https://schema.org/BreadcrumbList">
+  <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+    <a itemprop="item" href="{{ .Site.BaseURL | relLangURL }}">
+      <span itemprop="name">{{ .Site.Title }}</span>
+    </a>
+    <meta itemprop="position" content="1" />
+  </span>
+  &rsaquo;
+  <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+    <span itemprop="name">{{ .Title }}</span>
+    <meta itemprop="position" content="2" />
+  </span>
+</nav>

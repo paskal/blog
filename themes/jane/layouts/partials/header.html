@@ -1,11 +1,3 @@
-{{ if .IsHome }}
-  {{ partial "masthead.html" . }}
-{{ else }}
-<div class="logo-wrapper">
-  <a href="{{ "/" | relLangURL }}" class="logo">{{ .Site.Title }}</a>
-</div>
-{{ end }}
-
 <nav class="site-navbar">
   <ul id="menu" class="menu">
     {{ $currentPage := . }}
@@ -24,7 +16,11 @@
 
         {{ else }}
           <!-- normal MENU -->
-          {{ if hasPrefix .URL "http" }}
+          {{ if and (partial "is-about.html" $currentPage) (where $.Site.Home.Translations "RelPermalink" .URL) $currentPage.IsTranslated }}
+            {{ range $currentPage.Translations }}
+              <a class="menu-item-link" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ if eq .Lang "ru" }}на русском{{ else }}in English{{ end }}</a>
+            {{ end }}
+          {{ else if hasPrefix .URL "http" }}
             <a class="menu-item-link" href="{{ .URL | absURL | safeURL }}" rel="noopener" target="_blank">
               {{ .Name }}
               {{/* icon new window */}}

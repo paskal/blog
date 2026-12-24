@@ -4,7 +4,7 @@
 <script defer type="text/javascript" src="{{ $secureJS.RelPermalink }}" integrity="{{ $secureJS.Data.Integrity }}" crossorigin="anonymous"></script>
 <!-- End -->
 
-{{ if and .Site.Params.remark42Url (or .Page.IsPage .IsHome) }}
+{{ if and .Site.Params.remark42Url (or .IsHome (and .IsPage (ne .Params.comment false) (not (partial "is-about.html" .)))) }}
 <script>
   var remark_config = {
     host: '{{ .Site.Params.remark42Url }}',
@@ -13,6 +13,38 @@
     locale: '{{ .Site.Language.Lang }}',
     {{- if not .IsHome }}
     url: "{{ partial "remark42_url.html" .Page }}",
+    custom_properties: {
+      "--font-family": '"Helvetica Neue", Helvetica, Arial, sans-serif',
+      "--primary-background-color": "255, 255, 255",
+      "--secondary-background-color": "234, 239, 244",
+      "--primary-text-color": "18, 35, 53",
+      "--secondary-text-color": "63, 83, 104",
+      "--lighter-text-color": "81, 100, 118",
+      "--line-color": "204, 213, 220",
+      "--line-brighter-color": "140, 158, 178",
+      "--primary-color": "20, 82, 170",
+      "--primary-brighter-color": "18, 66, 131",
+      "--link-color": "20, 82, 170",
+      "--link-hover-color": "18, 66, 131",
+      "--selection-color": "203, 224, 249",
+      "--highlight-color": "229, 239, 251"
+    },
+    custom_properties_dark: {
+      "--primary-background-color": "19, 31, 44",
+      "--secondary-background-color": "29, 43, 58",
+      "--primary-text-color": "236, 244, 255",
+      "--secondary-text-color": "195, 211, 228",
+      "--lighter-text-color": "164, 183, 202",
+      "--line-color": "60, 81, 103",
+      "--line-brighter-color": "104, 134, 165",
+      "--primary-color": "139, 192, 255",
+      "--primary-brighter-color": "175, 213, 255",
+      "--inverse-text-color": "16, 25, 35",
+      "--link-color": "139, 192, 255",
+      "--link-hover-color": "184, 217, 255",
+      "--selection-color": "46, 75, 110",
+      "--highlight-color": "36, 57, 78"
+    },
     {{- end }}
     components: [
     {{- if not .IsHome }}

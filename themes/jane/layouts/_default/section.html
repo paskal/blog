@@ -2,16 +2,8 @@
 
 {{ define "content"}}
 {{- $paginator := partial "list_paginator.html" . }}
-<section id="archive" class="archive" itemscope itemtype="https://schema.org/ItemList">
-  {{- if not $paginator.HasPrev }}
-    <div class="archive-title">
-      <span class="archive-post-counter">
-        {{- $length := len .Data.Pages }}
-          {{ i18n "counter_archives" $length }}
-      </span>
-    </div>
-  {{- end -}}
-
+<section id="archive" class="directory" itemscope itemtype="https://schema.org/ItemList">
+  <h1>{{ i18n "archive" }}</h1>
   {{- range $index, $element := $paginator.Pages -}}
     {{- $thisYear := $element.Date.Format "2006" }}
     {{- $lastElement := $index | add -1 | index $paginator.Pages }}

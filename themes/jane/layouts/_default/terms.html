@@ -46,36 +46,15 @@
     {{ end }}
     {{ end }}
 
-  <!-- Tag cloud Page -->
   {{ else if and $.Site.Taxonomies.tags (eq $termName "tag") }}
-    {{ $fontUnit := "rem" }}
-    {{ $largestFontSize := 2.0 }}
-    {{ $largestFontSize := 2.5 }}
-    {{ $smallestFontSize := 1.0 }}
-    {{ $fontSpread := sub $largestFontSize $smallestFontSize }}
-    {{ $max := add (len (index $.Site.Taxonomies.tags.ByCount 0).Pages) 1 }}
-    {{ $min := len (index $.Site.Taxonomies.tags.ByCount.Reverse 0).Pages }}
-    {{ $spread := sub $max $min }}
-    {{ $fontStep := div $fontSpread $spread }}
-    <div class="tag-cloud" style="padding: 5px 15px">
-      <div class="tag-cloud-title">
-        {{ i18n "counter_tagcloud" $length}}
-      </div>
-      <div class="tag-cloud-tags">
-      {{ range $tagName, $taxonomy := $.Site.Taxonomies.tags }}
-        {{ $currentTagCount := len $taxonomy.Pages }}
-        {{ $currentFontSize := (add $smallestFontSize (mul (sub $currentTagCount $min) $fontStep) ) }}
-        {{ $count := len $taxonomy.Pages }}
-        {{ $weight := div (sub (math.Log $count) (math.Log $min)) (sub (math.Log $max) (math.Log $min)) }}
-        {{ $currentFontSize := (add $smallestFontSize (mul (sub $largestFontSize $smallestFontSize) $weight) ) }}
-        {{ with $.Site.GetPage "taxonomy" (printf "%s/%s" $type $tagName) }}
-        <!--Current font size: {{$currentFontSize}}-->
-        <a href="{{ .Permalink }}"
-          style="font-size:{{$currentFontSize}}{{$fontUnit}}">{{ $tagName }}</a>
+    <section class="directory">
+      <h1>{{ i18n "tags" }}</h1>
+      <ul class="topic-index">
+        {{ range .Data.Terms.Alphabetical }}
+          <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Term }}</span><span class="total">{{ .Count }}</span></a></li>
         {{ end }}
-      {{ end }}
-      </div>
-    </div>
+      </ul>
+    </section>
   <!-- Author Page -->
   {{ else if and $.Site.Taxonomies.author (eq $termName "author") }}
     {{ range $terms }}

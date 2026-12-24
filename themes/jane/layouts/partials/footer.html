@@ -18,6 +18,7 @@
       {{ .Site.Params.since }} -
     {{ end }}
     {{- $current }}
+    {{ if not (partial "is-about.html" .) }}
     <span class="heart">
       {{/* icon heart */}}
       <i class="iconfont">
@@ -31,6 +32,7 @@
         {{ end }}
       </span>
     {{- end -}}
+    {{ end }}
   </span>
 
   {{ if .Site.Params.customFooter }}

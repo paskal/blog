@@ -16,24 +16,11 @@
   {{/* Skip rendering empty taxonomy pages */}}
 {{ else }}
 {{ $paginator := partial "list_paginator.html" . }}
-<section id="archive" class="archive" itemscope itemtype="https://schema.org/ItemList">
-  {{ if not $paginator.HasPrev }}
-    {{ if eq .Data.Plural "tags" }}
-      <div class="archive-title tag">
-        <h2 class="archive-name">{{ i18n "tag" }}{{ .Title }}</h2>
-      </div>
-    {{ else if eq .Data.Plural "categories" }}
-      <div class="archive-title category">
-        <h2 class="archive-name">{{ i18n "category" }}{{ .Title }}</h2>
-      </div>
-    {{ else if eq .Data.Singular "author" }}
-      {{- $author := (index (hugo.Data.authors | default dict) .Title) -}}
-      {{- $author_lang := (index ($author | default dict) .Site.Language.Lang) -}}
-      {{- $author_name := $author_lang.name.display | default $author.name.display | default .Title -}}
-      <div class="archive-title author">
-        <h2 class="archive-name">{{ i18n "author_item" }}{{ $author_name }}</h2>
-      </div>
-    {{ end }}
+<section id="archive" class="directory" itemscope itemtype="https://schema.org/ItemList">
+  {{ if eq .Data.Plural "tags" }}
+    <h1><span class="hash">#</span>{{ .Data.Term }}</h1>
+  {{ else }}
+    <h1>{{ .Title }}</h1>
   {{ end }}
 
   {{ range $index, $page := $paginator.Pages }}

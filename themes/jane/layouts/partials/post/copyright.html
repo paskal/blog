@@ -1,6 +1,6 @@
 {{ if or .Params.contentCopyright (and .Site.Params.contentCopyright (ne .Params.contentCopyright false)) }}
 <div class="post-copyright">
-  {{ if ne .Type "post" }}
+  {{ if and (ne .Type "post") (not (partial "is-about.html" .)) }}
   <p class="copyright-item">
     <span class="item-title">{{ i18n "author" }}</span>
     <span class="item-content">

@@ -1,21 +1,25 @@
 {{ define "content" -}}
+{{ if partial "is-about.html" . }}
+  {{ partial "breadcrumb.html" . }}
+  <meta itemprop="headline" content="{{ .Title }}" />
+  <meta itemprop="timeRequired" content="PT{{ .ReadingTime }}M" />
+  <span hidden itemprop="author" itemscope itemtype="https://schema.org/Person">
+    <meta itemprop="name" content="{{ .Site.Params.author.name }}" />
+    <link itemprop="url" href="{{ .Site.Params.author.url }}" />
+    {{ range .Site.Params.social }}
+      {{ if not (hasPrefix . "mailto:") }}<link itemprop="sameAs" href="{{ . }}" />{{ end }}
+    {{ end }}
+  </span>
+  <div class="profile">
+    {{/* The first heading in the profile is the author's name. Keep its anchor. */}}
+    {{ replaceRE "(?s)<h2( [^>]+>.*?)</h2>" "<h1$1</h1>" .Content 1 | safeHTML }}
+    {{ partial "post/copyright.html" . }}
+  </div>
+{{ else }}
   {{- $article := eq .Type "post" -}}
   <div class="content-wrapper">
     <div id="content" class="content">
-      <!-- Breadcrumb navigation -->
-      <nav aria-label="breadcrumb"{{ if $article }} hidden{{ end }} itemscope itemtype="https://schema.org/BreadcrumbList">
-        <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a itemprop="item" href="{{ .Site.BaseURL | relLangURL }}">
-            <span itemprop="name">{{ .Site.Title }}</span>
-          </a>
-          <meta itemprop="position" content="1" />
-        </span>
-        &rsaquo;
-        <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span itemprop="name">{{ .Title }}</span>
-          <meta itemprop="position" content="2" />
-        </span>
-      </nav>
+      {{ partial "breadcrumb.html" . }}
 
       <article class="post">
         {{/* Microdata equivalent of dropped JSON-LD BlogPosting properties: publisher, image with dimensions, mainEntityOfPage, inLanguage. Author is already provided by the visible byline with itemprop="author" Person. Gated to post pages only — about/cv/etc. are typed WebPage by baseof.html and must not get BlogPosting properties. */}}
@@ -134,7 +138,11 @@
 
 
       <!-- Comments -->
-      {{ partial "comments.html" . }}
+      {{ $comments := partial "comments.html" . }}
+      {{ if strings.TrimSpace $comments }}
+        <h2 class="discussion-title">{{ i18n "articleComments" }}</h2>
+        {{ $comments }}
+      {{ end }}
 
     </div>
 
@@ -142,4 +150,5 @@
     {{ partial "post/toc.html" . }}
 
   </div>
+{{ end }}
 {{- end }}

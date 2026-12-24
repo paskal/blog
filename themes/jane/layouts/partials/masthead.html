@@ -1,7 +1,9 @@
 <div class="masthead">
   <div class="signature">
     <a class="wordmark" href="{{ "/" | relLangURL }}">{{ partial "wordmark.html" . }}</a>
+    {{ if .IsHome }}
     <a class="writer" href="{{ "about/" | relLangURL }}">{{ if eq .Site.Language.Lang "ru" }}Дмитрий Верхотуров{{ else }}{{ .Site.Params.author.name }}{{ end }}</a>
+    {{ end }}
   </div>
   <input class="pause" type="checkbox" aria-label="{{ i18n "pauseAnimation" }}">
   <div class="sky" aria-hidden="true">

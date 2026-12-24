@@ -131,6 +131,10 @@ iframe {max-width:100%}
 .details,.footer {border-top:1px solid var(--line);margin-top:3rem;padding-top:1.5rem;}
 .post-copyright,.post-tags {margin-top:1em;}
 .content:has(#remark42:empty) .details a[href="#remark42"] {visibility:hidden;}
+.discussion-title {border-top:1px solid var(--line);margin:2.5rem 0 1.25rem;padding-top:1.75rem;font-size:1.5rem;}
+.discussion-title:has(+ #remark42:empty),
+.discussion-title:has(+ #remark42 > .remark42-static) {display:none;}
+#remark42 {scroll-margin-top:4.75rem;}
 .details .remark42__counter:not(:empty)::before {content:" (";}
 .details .remark42__counter:not(:empty)::after {content:")";}
 .copyright-item {margin:0;}

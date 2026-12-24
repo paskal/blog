@@ -37,12 +37,8 @@
 <meta name="applicable-device" content="pc,mobile">
 
 {{ $isArticle := and .IsPage (eq .Type "post") }}
-{{ if or .IsHome $isArticle }}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101923" />
-{{ else }}
-<meta name="theme-color" content="#f8f5ec" />
-{{ end }}
 <meta name="msapplication-navbutton-color" content="#f8f5ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">

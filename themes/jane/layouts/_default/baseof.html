@@ -24,27 +24,32 @@
     {{- end -}}
   </title>
   {{ partial "head.html" . }}
-  {{ if .IsHome }}
-    {{ $home := slice (resources.Get "css/windmill.css") (resources.Get "css/home.css") | resources.Concat "css/home.css" | fingerprint }}
+  {{ $animated := or (partial "is-about.html" .) (and .IsHome (not (partial "list_paginator.html" .).HasPrev)) }}
+  {{ if not $article }}
+    {{ $style := resources.Get "css/home.css" }}
+    {{ if $animated }}
+      {{ $style = slice (resources.Get "css/windmill.css") $style | resources.Concat "css/masthead.css" }}
+    {{ end }}
+    {{ $home := $style | fingerprint }}
     <link rel="stylesheet" href="{{ $home.RelPermalink }}" integrity="{{ $home.Data.Integrity }}">
+    {{ if not .IsHome }}
+      {{ $directory := resources.Get "css/directory.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ $directory.RelPermalink }}" integrity="{{ $directory.Data.Integrity }}">
+    {{ end }}
   {{ end }}
 </head>
 <body>
-  {{ if or .IsHome $article }}
-    <div id="back-to-top"></div>
-  {{ else }}
-    {{/* Drives the mobile menu; the icon in the navbar is a label for it. */}}
-    <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="{{ i18n "menu" }}">
-    <div id="back-to-top"></div>
-
-    {{ partial "slideout.html" . }}
-    <label for="mobile-nav-toggle" class="mobile-menu-overlay" aria-hidden="true"></label>
-  {{ end }}
+  <div id="back-to-top"></div>
 
 {{ if $article }}
   {{ partial "post/navigation.html" . }}
 {{ else }}
   <header id="header" class="header">
+    {{ if $animated }}
+      {{ partial "masthead.html" . }}
+    {{ else }}
+      <a class="wordmark compact" href="{{ "/" | relLangURL }}">{{ partial "wordmark.html" . }}</a>
+    {{ end }}
     {{ partial "header.html" . }}
   </header>
 {{ end }}
@@ -70,7 +75,7 @@
   </footer>
 
   <div class="button__back-to-top">
-    <a href="#back-to-top"{{ if $article }} aria-label="{{ i18n "backToTop" }}"{{ end }}>
+    <a href="#back-to-top" aria-label="{{ i18n "backToTop" }}">
       <i class="iconfont">
         {{/* icon up */}}
         {{ partial "svg/up.svg" }}
