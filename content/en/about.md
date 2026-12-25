@@ -17,7 +17,7 @@ slug: about
 
 ## Dmitry Verkhoturov
 
-I'm a Site Reliability Engineer based in Amsterdam, but currently living in London. My work centres on building and maintaining high-availability systems — making sure infrastructure is reliable, observable, and doesn't wake anyone up at night.
+I'm a Site Reliability Engineer based in Amsterdam. My work centres on building and maintaining high-availability systems — making sure infrastructure is reliable, observable, and doesn't wake anyone up at night.
 
 ## What I write about
 
