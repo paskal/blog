@@ -21,9 +21,11 @@ I planned originally to post the manifesto in full on [my GitHub page](https://g
 
 Endpoints are added, not withdrawn. remark42 has served `/api/v1` since June 2018 and still does at v1.16.4, with no v2 and nothing removed that anyone was using. A response may gain fields; it does not lose them.
 
-Command-line options work the same way. Once an option ships in a tagged release it keeps working, and the program reports its deprecation at start-up. remark42 currently carries 15 deprecated option names, the oldest of them deprecated in v1.5 in January 2020 and still working unchanged today. When an old and a new name are both given with different values, the program logs an error and uses the new one instead of guessing.
+Command-line options work the same way. Once an option ships in a tagged release it keeps working, and the program reports its deprecation at start-up. remark42 v1.20 carries 13 deprecated option names, the oldest of them deprecated in v1.5 in January 2020 and still working unchanged today. When an old and a new name are both given with different values, the program logs an error and uses the new one instead of guessing.
 
-This holds even when the feature behind an option is gone for good. Twitter authentication stopped working when Twitter withdrew the API behind it, and remark42 still declares `auth.twitter.cid` and `auth.twitter.csec`, marked as deprecated and non-functional, so a server started from an old configuration comes up with a warning instead of failing on an unknown flag.
+This holds even when the feature behind an option looks gone for good. Twitter sign-in stopped working for new apps, so in October 2024 remark42 v1.14 marked `auth.twitter.cid` and `auth.twitter.csec` as deprecated but left them and the code behind them in place: a server started from an old configuration came up with a warning instead of failing on an unknown flag.
+
+*Update from January 2027*: in November 2026 I registered a new X app and the existing code signed me in, so since v1.19 both are regular options again.
 
 Superseded entry points in the libraries are kept the same way: `DeDupBig` in go-pkgz/stringutils is a deprecated wrapper around its replacement, `sess` in go-pkgz/auth is a query-parameter alias honoured since the beginning, and `DisableNotFoundHandler()` in go-pkgz/routegroup is a no-op retained purely for API compatibility. When a fix would change behaviour someone may have built on, it ships as documentation and better error reporting instead of a behaviour change. This should sound familiar to anyone who has written Go; the Go 1 compatibility promise applies the same idea to its standard library.
 
