@@ -5,7 +5,7 @@ tags:
 - howto
 date: 2022-06-06T14:00:00Z
 title: Preparing technical feedback for Individual Contributors
-description: List of things to take into consideration when writing technical feedback for Individual Contributors like Software Developers and Site Reliability Engineers
+description: Where I look for a colleague's work before writing feedback on it
 coverart: Amsterdam-Walenpleintje.jpg
 coveralt: "Amsterdam, Walenpleintje street, June 2022: photo by Ksenia Gulyaeva"
 slug: preparing-technical-feedback

@@ -3,7 +3,7 @@ tags:
 - monitoring
 toc: true
 date: 2016-11-17T09:09:55Z
-description: 4 monitoring systems comparison from 4k servers point of view.
+description: Four monitoring systems compared for thousands of Linux servers
 title: 'Monitoring system comparison: Shinken vs Sensu vs Icinga 2 vs Zabbix'
 coverart: Screen-Shot-2015-10-02-at-00.11.09.png
 coveralt: Icinga 2 web interface

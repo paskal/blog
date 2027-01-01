@@ -5,7 +5,7 @@ tags:
 - thoughts
 - skydiving
 date: 2018-05-03T20:39:00Z
-description: Skydive existential crisis
+description: Шесть дней прыжков и аэротрубы, а потом день совсем без сил
 title: Sky May
 coverart: 2018-04-30_11-58-32.JPG
 coveralt: Skydive selfie

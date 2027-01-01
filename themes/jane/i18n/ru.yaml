@@ -42,9 +42,6 @@
   translation: Текст в Markdown »
 
 # posts.header
-- id: wordCount
-  translation: "{{.Count}} слов"
-
 - id: readingTime
   translation: "{{.Count}} мин. чтения"
 
@@ -81,17 +78,18 @@
 - id: menu
   translation: Меню
 
-- id: comments
-  translation: комментариев
+- id: commentWord
+  translation:
+    one: комментарий
+    few: комментария
+    many: комментариев
+    other: комментария
 
 - id: pauseAnimation
   translation: Приостановить анимацию
 
 - id: updated
   translation: Обновлено
-
-- id: backToTop
-  translation: Наверх
 
 - id: articleComments
   translation: Комментарии

@@ -38,20 +38,14 @@
     {{ end }}
   {{ end }}
 </head>
-<body>
-  <div id="back-to-top"></div>
-
-{{ if $article }}
-  {{ partial "post/navigation.html" . }}
-{{ else }}
+<body{{ if not (or $article $animated) }} class="narrow"{{ end }}>
+{{ if $animated }}
   <header id="header" class="header">
-    {{ if $animated }}
-      {{ partial "masthead.html" . }}
-    {{ else }}
-      <a class="wordmark compact" href="{{ "/" | relLangURL }}">{{ partial "wordmark.html" . }}</a>
-    {{ end }}
+    {{ partial "masthead.html" . }}
     {{ partial "header.html" . }}
   </header>
+{{ else }}
+  {{ partial "post/navigation.html" . }}
 {{ end }}
 
 <div id="mobile-panel">
@@ -60,8 +54,8 @@
   </main>
 
   <footer id="footer" class="footer">
-    {{ if $article }}
-      <nav class="secondary" aria-label="{{ i18n "footerMenu" }}">
+    <nav class="secondary" aria-label="{{ i18n "footerMenu" }}">
+      {{ if not $animated }}
         {{ range .Site.Menus.main }}
           {{ with where $.Site.Home.Translations "RelPermalink" .URL }}
             {{ partial "post/language-link.html" (index . 0) }}
@@ -69,19 +63,13 @@
             <a href="{{ .URL | absURL | safeURL }}">{{ .Name }}</a>
           {{ end }}
         {{ end }}
-      </nav>
-    {{ end }}
+      {{ end }}
+      {{ range .Site.Menus.footer }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
+      {{ end }}
+    </nav>
     {{ partial "footer.html" . }}
   </footer>
-
-  <div class="button__back-to-top">
-    <a href="#back-to-top" aria-label="{{ i18n "backToTop" }}">
-      <i class="iconfont">
-        {{/* icon up */}}
-        {{ partial "svg/up.svg" }}
-      </i>
-    </a>
-  </div>
 </div>
   {{ partial "scripts.html" . }}
   {{ if $article }}

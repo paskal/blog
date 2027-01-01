@@ -4,7 +4,7 @@ tags:
 - programming
 toc: true
 date: 2018-03-24T07:00:03Z
-description: Best blog themes for Hugo framework in one place with screenshots
+description: The 15 best blog themes out of the 205 I tested, with screenshots
 title: 15 Hugo Framework blog themes
 coverart: coder\_posts.png
 coveralt: coder hugo theme posts page

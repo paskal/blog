@@ -2,7 +2,7 @@
 tags:
 - howto
 date: 2017-08-24T19:24:03Z
-description: How to set up remote code execution using VSC or Sublime Text
+description: Copy the open file to a server and run it there from VS Code or Sublime Text
 title: How to build code remotely in Visual Studio Code
 slug: remote-code-build-in-visual-studio-code
 ---

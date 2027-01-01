@@ -36,30 +36,17 @@
   </div>
   {{ end }}
 
-  {{ if ne (.Lastmod.Format ("2006-01-02")) (.Date.Format ("2006-01-02")) }}
-  <div class="post-meta-lastmod">
-    ({{ i18n "lastMod" }}:
-    <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" itemprop="dateModified">
-    {{ .Lastmod | time.Format (.Site.Params.dateFormatToUse | default "2006-01-02") }}
-    </time>)
-  </div>
-  {{ else }}
-  <meta itemprop="dateModified" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" />
-  {{ end }}
-
+  <meta itemprop="dateModified" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" />
 
   <div class="post-meta__right">
     {{ if .Site.Params.moreMeta -}}
-    <span class="post-meta-more">
-        {{ i18n "wordCount" .WordCount }} -
-        {{ i18n "readingTime" .ReadingTime }}
-      {{- if .Site.Params.commentCount.remark42.enable }}
-        - <span
-      class="remark42__counter"
-      data-url="{{ partial "remark42_url.html" .Page }}"
-          ></span> {{ i18n "comments" }}
-    {{ end -}}
+    <span class="post-meta-more">{{ i18n "readingTime" .ReadingTime }}</span>
+    {{- if and .Site.Params.commentCount.remark42.enable (ne .Params.comment false) }}
+    <span class="post-meta-comments" data-word-one="{{ i18n "commentWord" 1 }}" data-word-few="{{ i18n "commentWord" 2 }}" data-word-other="{{ i18n "commentWord" 5 }}" hidden>
+      <span class="remark42__counter" data-url="{{ partial "remark42_url.html" .Page }}"></span>
+      <span class="word"></span>
     </span>
+    {{- end }}
     {{- end }}
 
     {{ with .Params.categories -}}

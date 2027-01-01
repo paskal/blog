@@ -20,14 +20,6 @@
             {{ range $currentPage.Translations }}
               <a class="menu-item-link" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ if eq .Lang "ru" }}на русском{{ else }}in English{{ end }}</a>
             {{ end }}
-          {{ else if hasPrefix .URL "http" }}
-            <a class="menu-item-link" href="{{ .URL | absURL | safeURL }}" rel="noopener" target="_blank">
-              {{ .Name }}
-              {{/* icon new window */}}
-              <i class="iconfont">
-                {{ partial "svg/new_window.svg" }}
-              </i>
-            </a>
           {{ else }}
             <a class="menu-item-link" href="{{ .URL | absURL | safeURL }}">{{ .Name }}</a>
           {{ end }}

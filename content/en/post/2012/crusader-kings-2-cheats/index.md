@@ -4,7 +4,7 @@ tags:
 - howto
 date: 2012-02-15T18:48:48Z
 title: Crusader Kings 2 cheats
-description: How to use cheats in Crusader Kings 2
+description: Console commands, the cheat menu and how to edit a save file
 slug: crusader-kings-2-cheats
 ---
 

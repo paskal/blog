@@ -3,7 +3,7 @@ tags:
 - hobby
 date: 2022-11-08T05:00:00Z
 title: Rebuilding Cagiva Raptor 125 for Moto Gymkhana
-description: "Rebuilding Cagiva Raptor 125 (2006) for Moto Gymkhana and fun."
+description: How a 2450 euro two-stroke became a 6600 euro Moto Gymkhana bike
 coverart: cagiva-raptor-125-preview.jpg
 coveralt: "Cagiva Raptor 125 (2006) after restoration"
 slug: cagiva-raptor-125-moto-gymkhana-project

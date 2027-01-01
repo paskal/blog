@@ -4,7 +4,7 @@ tags:
 - architecture
 date: 2021-08-27T18:00:00Z
 title: A year of SRE work on a small Bitrix site
-description: A tale on Site Reliability Engineer looking into tiny business web service performance and reliability
+description: What I learned in a year of looking after my father's company website
 coverart: DOM\_load\_time\_July\_2020\_to\_2021\_50th\_percentile.png
 coveralt: "DOM load time from July 2020 to July 2021"
 slug: year-of-sre-work-on-bitrix

@@ -5,7 +5,7 @@ tags:
 - big-tech
 date: 2022-03-28T01:00:00Z
 title: System Design interview preparation resources
-description: Set of resources which will help candidate pass the System Design interview in Big Tech companies like Google, Meta, Booking
+description: What to read before a System Design, troubleshooting or SRE interview
 coverart: Consistent-Hashing-Sample-Illustration.png
 coveralt: "Consistent Hashing Sample Illustration"
 slug: system-design-interview

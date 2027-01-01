@@ -42,9 +42,6 @@
   translation: The Markdown version »
 
 # posts.header
-- id: wordCount
-  translation: "{{.Count}} words"
-
 - id: readingTime
   translation: "{{.Count}} min read"
 
@@ -81,17 +78,16 @@
 - id: menu
   translation: Menu
 
-- id: comments
-  translation: Comments
+- id: commentWord
+  translation:
+    one: comment
+    other: comments
 
 - id: pauseAnimation
   translation: Pause animation
 
 - id: updated
   translation: Updated
-
-- id: backToTop
-  translation: Back to top
 
 - id: articleComments
   translation: Comments

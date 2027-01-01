@@ -118,6 +118,13 @@ a:focus-visible, .pause:focus-visible { outline:2px solid var(--blue); outline-o
 @keyframes flyby { to { stroke-dashoffset:72; } }
 .sky .cloud { top:0; left:18%; color:var(--sky); animation:breeze 22s linear infinite alternate; }
 .sky .birds { top:33%; right:1%; color:var(--sky); }
+.sky .moon, .sky .stars { display:none; }
+.sky .moon { top:17%; right:0; color:var(--ink); }
+.sky .stars { top:0; left:3%; font-size:1.15cqw; color:var(--sky); }
+@media (prefers-color-scheme: dark) {
+  .sky .moon, .sky .stars { display:block; }
+  .sky .cloud, .sky .birds { display:none; }
+}
 .sky .bank { left:0; }
 .sky .houses { right:0; }
 .sky .bridge {
@@ -162,13 +169,12 @@ a:focus-visible, .pause:focus-visible { outline:2px solid var(--blue); outline-o
   .sky *, .sky .mill::before { animation-play-state:paused !important; }
 }
 .header .site-navbar { display:block; margin-top:12px; border-block:1px solid var(--line); }
-.header .site-navbar .menu { font:500 15px/1.4 var(--sans); padding:0; justify-content:space-between; }
+.header .site-navbar .menu { font:500 15px/1.4 var(--sans); padding:0; gap:36px; }
 .header .site-navbar .menu .menu-item,
 .header .site-navbar .menu .menu-item:hover { height:auto; margin:0; border:none; white-space:nowrap; }
+.header .site-navbar .menu .menu-item:last-child { margin-left:auto; }
 .header .site-navbar .menu .menu-item .menu-item-link { height:auto; padding:15px 0; gap:3px; }
 .header .site-navbar .menu .menu-item .menu-item-link:hover, .header .menu-item:last-child a { color:var(--blue); }
-.menu-item-link svg { width:13px; height:13px; fill:currentColor; }
-.menu-item-link .iconfont { display:flex; }
 main.bg-llight { padding:0; background:transparent; }
 .posts .post { box-sizing:border-box; width:100%; max-width:none; background:none; padding:2.4em 0; margin:0; border-bottom:1px solid var(--line); }
 .post .post-header { border:0; padding:0; margin:0 0 1.1em; text-align:left; }
@@ -185,10 +191,12 @@ main.bg-llight { padding:0; background:transparent; }
   margin-top:12px;
   font:normal 13px/1.5 var(--mono);
   color:var(--muted);
-  gap:4px 14px;
+  gap:4px .5em;
 }
 .post .post-header .post-meta .post-meta-author { display:none; }
-.post .post-header .post-meta :is(.post-meta-time,.post-meta-lastmod,.post-meta__right) { margin:0; font:inherit; color:inherit; }
+.post .post-header .post-meta :is(.post-meta-time,.post-meta__right) { margin:0; font:inherit; color:inherit; }
+.post .post-header .post-meta .post-meta__right { display:contents; }
+.post-meta-more::before, .post-meta-comments::before { content:"·"; margin-right:.5em; }
 .post .post-header .post-title-i18n { font-size:16px; line-height:1.5; margin-top:.6em; }
 .post .post-header .post-title-i18n a { display:inline; }
 .post .post-content { line-height:1.65; }
@@ -212,11 +220,11 @@ main.bg-llight { padding:0; background:transparent; }
 .pagination li a { background:var(--page); border-color:var(--muted); color:var(--ink); }
 .pagination .active a { background:var(--ink); border-color:var(--ink); color:var(--page); }
 @media (max-width:760px) {
-  .header .site-navbar .menu { display:grid; grid-template-columns:repeat(4,auto); padding:4px 0; font-size:clamp(12px,3.55vw,15px); }
+  .header .site-navbar .menu { gap:0; justify-content:space-between; padding:4px 0; font-size:clamp(12px,3.55vw,15px); }
+  .header .site-navbar .menu .menu-item:last-child { margin-left:0; }
   .header .site-navbar .menu .menu-item .menu-item-link { padding:9px 0; }
-  .menu-item-link .iconfont { display:none; }
   .posts .post { padding:1.8em 0; }
-  .post .post-header .post-meta { font-size:12px; gap:3px 10px; }
+  .post .post-header .post-meta { font-size:12px; }
 }
 @media (max-width:560px) {
   .masthead { margin-top:18px; }
@@ -229,22 +237,33 @@ main.bg-llight { padding:0; background:transparent; }
   .sky .mill { right:0; font-size:1.10cqw; }
   .sky .jumper { width:26cqw; }
   .sky .bank, .sky .bridge, .sky .water { font-size:1.10cqw; }
-  .sky .houses, .sky .birds { display:none; }
+  .sky .houses, .sky .birds, .sky .moon { display:none; }
   .sky .cloud { left:13%; }
   .masthead .pause { right:-12px; top:-14px; }
   .pause::after { height:10px; border-width:2px; }
   .post .post-content { font-size:17px; }
-  .post .post-header .post-meta__right { text-align:left; }
-}
-@media (max-width:365px) {
-  .header .site-navbar .menu:lang(ru) { grid-template-columns:repeat(3,auto); }
-  .header .site-navbar .menu:lang(ru) li:nth-last-child(2) { grid-column:span 2; }
 }
 
-.header .wordmark.compact {
-  display:block;
-  width:fit-content;
-  margin:clamp(1.35rem,4vw,2.25rem) 0 clamp(1.25rem,3vw,1.8rem);
+/* Matches the article header in article.css, whose root font size is 16px and not 18px. */
+.top { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0 23px; border-bottom:1px solid var(--line); }
+.top nav { display:flex; align-items:center; gap:26px; font:500 15px/1.5 var(--sans); }
+.top a:hover { color:var(--blue); text-decoration:underline; text-underline-offset:.16em; }
+.top .lang { color:var(--blue); }
+.top .wordmark svg { width:141px; height:26px; }
+.top .wordmark:lang(ru) svg { width:102px; margin-top:-5px; }
+.narrow { width:min(calc(100% - 40px), 640px); }
+.secondary { display:flex; flex-wrap:wrap; justify-content:center; gap:7px 18px; margin:2.5rem 0 1.5rem; font:15px/1.5 var(--sans); }
+.secondary a:hover { color:var(--blue); text-decoration:underline; text-underline-offset:.16em; }
+@media (max-width:640px) {
+  .top { padding:19px 0; gap:12px; }
+  .top nav { gap:20px; font-size:14px; }
+  .top .optional { display:none; }
+  .top .wordmark svg { width:106px; height:20px; }
+  .top .wordmark:lang(ru) svg { width:82px; }
 }
-.header .compact svg { width:clamp(7.5rem,24vw,10rem); height:auto; aspect-ratio:5.5; }
-.header .compact:lang(ru) svg { width:clamp(5.5rem,17vw,7.25rem); aspect-ratio:4; }
+@media (max-width:380px) {
+  .top { gap:8px; }
+  .top nav { gap:10px; }
+  .top .wordmark svg { width:80px; height:16px; }
+}
+@media (max-width:365px) { .narrow { width:calc(100% - 32px); } }

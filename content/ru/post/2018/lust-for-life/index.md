@@ -3,7 +3,7 @@ tags:
 - books
 - people
 date: 2018-04-02T17:26:45Z
-description: Nude & Rude Wisdom Hunger
+description: Современное искусство, стоики и книги, о которых я рассказывал всем вокруг весной 2018-го
 title: Lust for life
 coverart: lust\_for\_life.jpg
 coveralt: Iggy Pop - In the death car, we're alive

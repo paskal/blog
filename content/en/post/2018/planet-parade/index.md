@@ -4,7 +4,7 @@ tags:
 - games
 - programming
 date: 2018-10-17T15:44:00Z
-description: Planet Parade iOS and Android game
+description: My girlfriend wrote Planet Parade, a Mastermind game for iOS and Android
 title: Girlfriend experience
 coverart: planet\_parade.jpg
 coveralt: Planet Parade
