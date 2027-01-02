@@ -1,0 +1,23 @@
+<div class="run-demo" id="remark42-demo">
+<p class="run-demo-label">From my run</p>
+<pre tabindex="0"><code>$ remark42-1.5.0 server \
+  --img-proxy \
+  --auth.email.host=mail.example.org
+[WARN] <span>--img-proxy</span> is deprecated and will be removed in v1.7.0, please use <span>--image-proxy.http2https</span> instead
+$ wget -qO- http://127.0.0.1:8080/ping
+pong
+
+$ remark42-1.20.0 server \
+  --img-proxy \
+  --auth.email.host=mail.example.org
+[WARN] <span>--img-proxy</span> is deprecated since v1.5 and will be removed in the future, please use <span>--image-proxy.http2https</span> instead
+$ wget -qO- http://127.0.0.1:8080/ping
+pong</code></pre>
+<p class="run-demo-controls" hidden><button type="button">Run both versions</button> <span role="status">Downloads 23 MB and runs <a href="https://github.com/pithings/unkernel">Linux in your browser</a>.</span></p>
+<div hidden>
+<p class="run-demo-label">Your run</p>
+<pre tabindex="0"><code></code></pre>
+</div>
+</div>
+{{ $js := resources.Get "js/remark42-demo.js" | fingerprint -}}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

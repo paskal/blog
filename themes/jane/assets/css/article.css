@@ -160,3 +160,12 @@ iframe {max-width:100%}
   .post-content .gist .blob-wrapper {overflow:visible!important;}
   .post-content .gist .blob-code {white-space:pre-wrap!important;overflow-wrap:anywhere;}
 }
+
+.run-demo {margin-block:1.5em;}
+.run-demo pre {margin-block:0 .75rem;white-space:pre-wrap;}
+.run-demo pre span {display:inline-block;max-width:100%;overflow-wrap:anywhere;}
+.post-content .run-demo-label {margin:0 0 .4rem;font:.9375rem/1.45 var(--sans);color:var(--muted);}
+.post-content .run-demo-controls:not([hidden]) {display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:0 0 1.25rem;font:.9375rem/1.45 var(--sans);color:var(--muted);}
+.run-demo button {font:500 .9375rem/1.45 var(--sans);color:var(--link);background:none;border:1px solid currentColor;border-radius:.3rem;padding:.4em .9em;cursor:pointer;}
+.run-demo button:disabled {color:var(--muted);cursor:default;}
+.run-demo button:focus-visible {outline:2px solid var(--link);outline-offset:3px;}

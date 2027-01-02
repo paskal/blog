@@ -23,6 +23,10 @@ Endpoints are added, not withdrawn. remark42 has served `/api/v1` since June 201
 
 Command-line options work the same way. Once an option ships in a tagged release it keeps working, and the program reports its deprecation at start-up. remark42 v1.20 carries 13 deprecated option names, the oldest of them deprecated in v1.5 in January 2020 and still working unchanged today. When an old and a new name are both given with different values, the program logs an error and uses the new one instead of guessing.
 
+I started remark42 v1.5.0 (January 2020) and v1.20.0 (December 2026) with the same two options, `--img-proxy` and `--auth.email.host`. Both versions warned me that the options were deprecated, and both answered a ping.
+
+{{< remark42-demo >}}
+
 This holds even when the feature behind an option looks gone for good. Twitter sign-in stopped working for new apps, so in October 2024 remark42 v1.14 marked `auth.twitter.cid` and `auth.twitter.csec` as deprecated but left them and the code behind them in place: a server started from an old configuration came up with a warning instead of failing on an unknown flag.
 
 *Update from January 2027*: in November 2026 I registered a new X app and the existing code signed me in, so since v1.19 both are regular options again.
